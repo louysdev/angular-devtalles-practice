@@ -1,0 +1,62 @@
+Angular con stand alone componentes nos hace referencia ah que cada componente solamente tendra lo requirido y nececesario para funcionar.
+
+En el modo de trabajo de modulo era que cada componente era un modulo.
+
+Angular trabaja de manera bidireccional, trabaja con un modelo MVC y MVVM.
+
+La angular way, es la manera de trabajar con angular. Creada por la comunidad y es aqui cuando todo se simplifica.
+
+Las directivas de angular le dieron forma a la tecnologia, como una plataforma estructura, lo cual permite aumentar las funcionalidades del DOM. (ngIf, nfFor, metodos, etc).
+ 
+Internamente angular como motor usaba Engine y lo pasaron a Ivy que lograba compactar el bundle a uno mas pequeño. 
+
+Caracteristicas del equipo de trabajo
+- Soporte a 6 versiones atras
+- Maximos 6 meses entre versiones
+- Si hay algo nuevo lo sacan de una
+
+Las deteccion de cambios en angular funcionaba con ZoneJS el problema de esto es que recorria todo la pagina buscando que otras cosas han cambiado. Para eso implementaron el ChangeDetectionStrategy que solo detectas los cambios en el componente. Solamente cambia con entrada de datos, interraccion del usuario, operaciones asincronas (llamadas de un endpoint).
+
+Para lograr esto sacaron a ZoneJS y entraron los Signals. Para trabajar con signals angular tomo el concepto de Resumability de QuikJS. Es una manera der servir un pagina sin mandar el JS. En cambio angular tomo ideas de esto para implementarlo en su plataforma. En el caso de dejar la pagina sin interaccion al momento del usuario interactuar se guarda su interaccion en cache para cargarla cuando se hidrate la pagina. Ademas immplementaron el Partial Rending que la pagina carga dependiendo el nivel de interaccion que tenga.
+
+
+SSR funciona que primero se manda el HTML + JS => Se cargar el HTML (no se puede interactuar) => Se manda el HTML + JS (Se puede interactuar). Esto es conocido como hidratacion
+
+Resumability funciona que se manda el HTML + JSON con los scripts de cada elemento, identificados por el ID de cada elemento.
+
+El uso de las señales viene consigo del concepto de Reactive Programing. Las señales cumplen con este temrmino porque, son el canal donde se pasara la informacion, los espectadores seran todo los componentes que se ven impactos por los cambios o los que usan el canal, los eventos son toda la informacion, y gracias a esto mejoramos el rendimiento del sitio.
+
+RxJS es una serie de herramientas que manejan observables, los observables que son el canal el cual solo se puede mandar unica informacion, de manera unidireccional.
+
+Otro elemento que maneja que son los Subject donde un canal fluye la informacion de manera bidirrecional. Tiene una variante que es el BehaivorSubject el cual la ultima informacion se almacena en un especie de cache.
+
+------------
+
+Un schematic son los pasos para crear algo dentro del framework.
+
+Un polyfills es un interpretador.
+
+Karma es lo que utiliza angular para hacer testing de manera interna.
+
+Un bundler se encarga de ciertas operaciones cuando se hace el build de la aplicacion, minificacion, uglify, bundles, lazy loading (carga lo que se necesita a medida de que se requiere), transpilation
+
+--------------
+
+En ts las configuraciones por defecto basicas como experimentalDecorator, nos permite usar decoradores nuevos de la version 5.0 de typescript, emitDecoratorMetaData, nos permite evitar el uso de metadata inncesaria para mejorar el performance.
+
+Una interfaz y una clase ambas pueden cumplir para ofrecer un esquema de como esta contruido algo, es gracias al "shape" quiere decir que mientras cummpla con la estructura funciona.
+
+Los decoradores se pueden usar en lo que sea siempre y cuando este establecida la configuracion
+
+---------------
+
+Recordemos que angular es una plataforma estructural, ya que cuenta con muchos frameworks dentros. Ademas los que lo diferencia de otros como React es que puede editar y crear funcionalidades del DOM por si mismo.
+
+Un component es la unidad minima logica. Existen dos tipos presentational (usado para mostrar datos y manejar la UI) y los container (maneja la logica de negocios y la comunicacion ).
+
+Arquitecturas que interesantes:
+Patron contenedor presentational
+Scream architecture
+Clean architecture
+Single Source of Truth architecture
+

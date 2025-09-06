@@ -1,0 +1,58 @@
+<h1>Dragon Ball</h1>
+<hr />
+
+<section class="row">
+  <div class="col-12 col-sm-6">
+    <h3>Formulario:</h3>
+    <!-- Eventos para cuando cambien, para cuando se ingrese, y que valor del imput sea el de la señal -->
+    <!-- Referencia al propio input para tener el valor -->
+    <input
+      (change)="name.set(txtName.value)"
+      (input)="name.set(txtName.value)"
+      [value]="name()"
+      #txtName
+      type="text"
+      class="form-control"
+      placeholder="Nombre"
+    />
+    <input
+      (change)="power.set(+txtPower.value)"
+      (input)="power.set(+txtPower.value)"
+      [value]="power()"
+      #txtPower
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder"
+    />
+    <button (click)="addCharacter()" class="btn btn-primary mt-2">
+      Agregar
+    </button>
+
+    <section>
+      <br />
+      <span>Data actual:</span>
+      <br />
+      <span>{{ name() }} - {{ power() }}</span>
+    </section>
+  </div>
+
+  <div class="col-12 col-sm-6">
+    <h3>Listado fuertes</h3>
+    <ul>
+      <!-- Directiva for -->
+      @for (character of characters(); track character.id; let idx = $index) {
+      @if (character.power > 4000) {
+      <li>
+        <span>{{ idx + 1 }} - {{ character.name }}</span>
+        <!-- Aplicar estilos dependiendo del valor de la variable -->
+        <strong [class.text-warning]="character.power > 9000">
+          ({{ character.power }})</strong
+        >
+        <!-- <strong [ngClass]="powerClasses()"> ({{ character.power }})</strong> -->
+      </li>
+      } @else {
+      <li><strong>Aqui no vale la pena ver nada</strong></li>
+      } }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<h1>Dragon Ball Super</h1>
+<hr />
+
+<section class="row">
+  <div class="col-12 col-sm-6">
+    <!-- Emitir valores -->
+     <!-- Esta pendiente a que el valor sea emitido, cuando se emite, se ejecuta dicha funcion que esta en el servicio () -->
+    <dragonball-add-character
+      (newCharacter)="dragonBallService.addCharacter($event)"
+    />
+  </div>
+
+  <div class="col-12 col-sm-6">
+    <!-- Mandar valores o asignar atributos -->
+     <!-- Asignacion de valores [] -->
+    <dragonball-character-list [characters]="dragonBallService.characters()" />
+  </div>
+</section>

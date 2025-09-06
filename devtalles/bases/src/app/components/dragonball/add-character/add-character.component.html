@@ -1,0 +1,29 @@
+<h3>Formulario:</h3>
+<input
+  (change)="name.set(txtName.value)"
+  (input)="name.set(txtName.value)"
+  [value]="name()"
+  #txtName
+  type="text"
+  class="form-control"
+  placeholder="Nombre"
+/>
+<input
+  (change)="power.set(+txtPower.value)"
+  (input)="power.set(+txtPower.value)"
+  [value]="power()"
+  #txtPower
+  type="number"
+  class="form-control mt-2"
+  placeholder="Poder"
+/>
+<button (click)="addCharacter()" class="btn btn-primary mt-2">
+  Agregar
+</button>
+
+<section>
+  <br />
+  <span>Data actual:</span>
+  <br />
+  <span>{{ name() }} - {{ power() }}</span>
+</section>

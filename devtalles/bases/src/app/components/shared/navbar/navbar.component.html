@@ -1,0 +1,33 @@
+<style>
+  nav {
+    display: flex;
+    justify-content: space-around;
+    background-color: #212121;
+    color: white;
+    padding: 10px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+  }
+
+  nav a.active {
+    color: rgb(71, 112, 225);
+    font-weight: bold;
+    text-decoration: underline;
+  }
+</style>
+
+<nav>
+  <!-- Para que sea exactamente esa ruta, que se apliquen estos estilos-->
+  <a
+    routerLink="/"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Contador</a
+  >
+  <a [routerLink]="'/hero'" [routerLinkActive]="'active'">Heroe</a>
+  <a routerLink="/dragonball" routerLinkActive="active">Dragon Ball</a>
+  <a routerLink="/dragonball-super" routerLinkActive="active">Dragon Ball Super</a>
+</nav>
